@@ -115,7 +115,7 @@ const MENU_ITEMS = {
     },
   ],
 
-  dips: [
+  curries: [
     {
       id: 13,
       name: "Butter Chicken",
@@ -133,7 +133,7 @@ const MENU_ITEMS = {
       description: "Paneer cooked in rich masala gravy",
       category: "Veg",
       spicyLevel: 2, 
-      image: ""
+      image: "/assets/images/dal.jpg"
 
     },
     {
@@ -318,7 +318,7 @@ export default function Menu() {
   const categories = [
     { id: "dosa", name: "Dosa", icon: "🫔" },
     { id: "breads", name: "Breads", icon: "🫓" },
-    { id: "dips", name: "Dips", icon: "🥘" },
+    { id: "curries", name: "Curries", icon: "🥘" },
     { id: "chat", name: "Chat", icon: "🍛" },
     { id: "drinks", name: "Drinks", icon: "🥤" },
   ];
@@ -336,7 +336,7 @@ export default function Menu() {
             Our Menu
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Discover our fusion of Indian and Asian cuisines
+            Explore South Indian favorites, street-food snacks, curries and refreshing drinks.
           </p>
         </motion.div>
 
