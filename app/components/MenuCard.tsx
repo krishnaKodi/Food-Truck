@@ -99,7 +99,10 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         </div>
 
         {/* Spicy Level Indicator */}
-        <p className="text-sm font-medium text-gray-800 mb-3"><span className="font-semibold">Spice level:</span> {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel} of 3)</p>\n        {item.spicyLevel > 0 && (
+        <div className="absolute top-2 right-2 z-10 rounded bg-white/90 px-2 py-1 text-xs font-semibold text-gray-900">
+          Spice: {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel}/3)
+        </div>
+        {item.spicyLevel > 0 && (
           <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
             {Array.from({ length: item.spicyLevel }).map((_, i) => (
               <motion.div
