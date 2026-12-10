@@ -26,7 +26,7 @@ module.exports = {
           foreground: "#000000",
         },
         accent: {
-          DEFAULT: "#FFA000", // Bright amber
+          DEFAULT: "#8A4B00", // Dark amber with readable text contrast
           foreground: "#000000",
         },
         destructive: {
