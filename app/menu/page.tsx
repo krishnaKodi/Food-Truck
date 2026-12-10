@@ -228,7 +228,7 @@ const MENU_ITEMS = {
       description: "Crispy salted fries",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/TaterTots.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/French_fries.jpg",
     },
     {
       id: 24,
@@ -237,7 +237,7 @@ const MENU_ITEMS = {
       description: "Golden fried potato tots",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Food_photography_fries.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tater_Tots_%2850864711221%29.jpg",
     },
   ],
 
@@ -258,7 +258,7 @@ const MENU_ITEMS = {
       description: "Coca-Cola",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coca-Cola_330ml_can.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola.jpg",
     },
     {
       id: 27,
@@ -267,7 +267,7 @@ const MENU_ITEMS = {
       description: "Orange soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/HK_soft_drink_%E8%8A%AC%E9%81%94_Fanta_Orange_Flavoured_Soda_n_metal_can_easy_pull_ring_key_October_2024_R12S_01.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fanta-Orange-Can-330ml_84177_%287116950883%29.jpg",
     },
     {
       id: 28,
