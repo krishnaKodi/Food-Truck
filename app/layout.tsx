@@ -12,9 +12,9 @@ const notoSans = Noto_Sans({
 })
 
 export const metadata = {
-  title: "Authentic Indian Food Truck | Dosa, Parotta, Kothu Parotta, Goat Curry",
-  description: "Best Indian food truck serving authentic Dosa, Parotta, Kothu Parotta, Goat Curry, Samosa Chat, Naan, Biryani & more. Fresh, traditional Indian cuisine on wheels.",
-  keywords: "Indian food truck, Dosa, Parotta, Kothu Parotta, Goat Curry, Samosa Chat, Indian fast food, Naan, Dahi Puri, Sev Puri, Chat, Indian street food, authentic Indian cuisine, Indian food delivery",
+  title: "Fast Fusion Food Truck | South Indian Street Food in Long Beach",
+  description: "Explore dosa, parotta, kothu parotta, South Indian curries and street-food favorites at Fast Fusion Food Truck in Long Beach, California. Ask about catering.",
+  keywords: "Fast Fusion Food Truck, South Indian food Long Beach, dosa, parotta, kothu parotta, goat curry, Indian street food, catering Long Beach",
   openGraph: {
     title: "Authentic Indian Food Truck | Dosa, Parotta & Goat Curry",
     description: "Experience authentic Indian cuisine with our signature Kothu Parotta, Goat Curry, Dosa, and traditional Indian street food.",
@@ -29,10 +29,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={cn(notoSans.className, "min-h-screen bg-background text-foreground antialiased")}>
+      <body className={cn(notoSans.className, "min-h-screen bg-background text-foreground antialiased")}><a href="#main-content" className="skip-link">Skip to main content</a>
         <CartProvider>
           <Header />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </CartProvider>
       </body>
