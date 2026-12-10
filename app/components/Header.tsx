@@ -17,7 +17,7 @@ export default function Header() {
   return (
     <header className="fixed w-full z-50 bg-background/95 backdrop-blur-sm shadow-sm">
       <div className="container mx-auto px-4 py-4">
-        <nav className="flex items-center justify-between">
+        <nav aria-label="Main navigation" className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
             <div className="relative w-8 h-8 md:w-10 md:h-10">
               <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/truck.png`} alt="Fast Fusion" fill className="object-contain" />
@@ -61,7 +61,7 @@ export default function Header() {
             </Link> */}
 
             {/* Menu Button */}
-            <button className="text-black p-2" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+            <button className="text-black p-2" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuOpen} aria-controls="mobile-navigation">
               {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
@@ -75,7 +75,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
           >
-            <nav className="flex flex-col gap-4">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col gap-4">
               <Link
                 href="/"
                 className="text-foreground hover:text-primary transition-colors px-2 py-1"
