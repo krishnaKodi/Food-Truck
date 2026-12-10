@@ -140,7 +140,7 @@ const MENU_ITEMS = {
       description: "Paneer cooked in rich masala gravy",
       category: "Veg",
       spicyLevel: 2, 
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_Masala_Dosa.jpg"
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_butter_masala.jpg"
 
     },
     {
@@ -228,7 +228,7 @@ const MENU_ITEMS = {
       description: "Crispy salted fries",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Food_photography_fries.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/TaterTots.jpg",
     },
     {
       id: 24,
@@ -258,7 +258,7 @@ const MENU_ITEMS = {
       description: "Coca-Cola",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coca-Cola_bottle.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coca-Cola_330ml_can.jpg",
     },
     {
       id: 27,
@@ -267,7 +267,7 @@ const MENU_ITEMS = {
       description: "Orange soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fanta_in_bottle.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/HK_soft_drink_%E8%8A%AC%E9%81%94_Fanta_Orange_Flavoured_Soda_n_metal_can_easy_pull_ring_key_October_2024_R12S_01.jpg",
     },
     {
       id: 28,
@@ -276,7 +276,7 @@ const MENU_ITEMS = {
       description: "Lemon-lime soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sprite_bottle.JPG",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/20220912_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%9D%B4%ED%8A%B8_%EC%BA%94.jpg",
     },
     {
       id: 29,
