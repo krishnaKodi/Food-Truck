@@ -27,3 +27,10 @@ The menu uses images hosted on Wikimedia Commons via each file's `Special:FilePa
 Please review the individual Commons page before redistributing an image; licenses and attribution details can change. Where an image is marked CC BY-SA, comply with its attribution and share-alike conditions. Product/brand bottle photos are illustrative only and do not imply sponsorship or endorsement.
 
 Some photos are representative rather than exact photographs of each plated item. Replace these with original or properly licensed photographs of the actual menu items when available.
+
+
+| Tater Tots | [TaterTots.jpg](https://commons.wikimedia.org/wiki/File:TaterTots.jpg) | Major Small | CC BY 3.0 |
+| Paneer Masala curry | [Paneer butter masala.jpg](https://commons.wikimedia.org/wiki/File:Paneer_butter_masala.jpg) | Ajay Amirth | CC BY-SA 4.0 |
+| Coca-Cola can | [Coca-Cola 330ml can.jpg](https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg) | Ossewa | CC BY-SA 4.0 |
+| Fanta can | [HK soft drink Fanta Orange can](https://commons.wikimedia.org/wiki/File:HK_soft_drink_%E8%8A%AC%E9%81%94_Fanta_Orange_Flavoured_Soda_n_metal_can_easy_pull_ring_key_October_2024_R12S_01.jpg) | Donald Trung | CC BY-SA 4.0 |
+| Sprite can | [20220912 Sprite can.jpg](https://commons.wikimedia.org/wiki/File:20220912_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%9D%B4%ED%8A%B8_%EC%BA%94.jpg) | Striker9498 | CC BY-SA 3.0 |
