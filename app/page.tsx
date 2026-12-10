@@ -97,7 +97,7 @@ export default function Home() {
                 <span className="block text-accent"> Fresh from Our Truck</span>
               </h1>
               <p className="text-gray-700 mb-6 md:mb-8 text-base sm:text-lg">
-                Authentic Indian cuisine featuring South Indian specialties. Fresh Dosa, Parotta, Kothu Parotta, Goat Curry, and more
+                South Indian street food and favorites in Long Beach, California. Explore dosa, parotta, kothu parotta, curries and more
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button
@@ -146,7 +146,7 @@ export default function Home() {
               {
                 icon: <Truck className="h-6 w-6 text-accent" />,
                 title: "Special Events",
-                description: "Available for catering and events",
+                description: "Ask us about catering and events",
               },
             ].map((feature, index) => (
               <motion.div
@@ -159,7 +159,7 @@ export default function Home() {
                 whileHover={{ scale: 1.05 }}
               >
                 <div className="bg-primary/20 p-4 rounded-full w-fit mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
+                <h2 className="text-xl font-bold mb-2">{feature.title}</h2>
                 <p className="text-gray-600">{feature.description}</p>
               </motion.div>
             ))}
@@ -190,7 +190,7 @@ export default function Home() {
                 {
                   name: "Kothu Parotta",
                   description: "Shredded parotta mixed with spiced vegetables and aromatic Indian spices",
-                  image: "",
+                  image: "/assets/images/parotta.jpg",
                 },
                 {
                   name: "Goat Curry",
@@ -224,7 +224,7 @@ export default function Home() {
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="text-xl font-bold mb-2">{dish.name}</h3>
                     <p className="text-gray-600 mb-4 flex-grow">{dish.description}</p>
-                    <Link href="/menu" className="mt-auto">
+                    <Link href="/menu" aria-label={`See ${dish.name} and the full menu`} className="mt-auto">
                       <Button className="w-full bg-primary text-black hover:bg-accent">View Menu</Button>
                     </Link>
                   </div>
