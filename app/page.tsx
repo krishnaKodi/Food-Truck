@@ -217,7 +217,7 @@ export default function Home() {
                   <div className="relative h-48 w-full">
                     <Image
                       src={dish.image?.startsWith("http") ? dish.image : `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
-                      alt=""
+                      alt={`${dish.name} — representative food photograph`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
