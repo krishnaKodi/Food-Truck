@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
+const isProd = process.env.NODE_ENV === 'production'
+
 const nextConfig = {
-  output: 'export', // ✅ THIS IS REQUIRED FOR STATIC EXPORT NOW
+  output: 'export',
+  basePath: isProd ? '/Food-Truck' : '',
+  assetPrefix: isProd ? '/Food-Truck/' : '',
   eslint: {
     ignoreDuringBuilds: true,
   },
