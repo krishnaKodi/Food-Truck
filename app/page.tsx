@@ -58,7 +58,9 @@ export default function Home() {
       {[0, 1, 2].map((index) => (
         <button
           key={index}
-          aria-label={`Go to ${["Introduction", "Why choose us", "Signature dishes"][index]} section`}\n          aria-current={currentSection === index ? "location" : undefined}\n          className={`w-3 h-3 rounded-full transition-colors duration-200 ${
+          aria-label={`Go to ${["Introduction", "Why choose us", "Signature dishes"][index]} section`}
+          aria-current={currentSection === index ? "location" : undefined}
+          className={`w-3 h-3 rounded-full transition-colors duration-200 ${
             currentSection === index ? "bg-primary" : "bg-gray-300"
           }`}
           onClick={() => scrollToSection(index)}
