@@ -14,7 +14,7 @@ const MENU_ITEMS = {
       description: "Crispy dosa stuffed with goat keema",
       category: "Non-veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Masala_Dosa.jpg"
+      image: "/assets/images/keema-dosa.jpg"
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ const MENU_ITEMS = {
       description: "South Indian chicken curry folded in dosa",
       category: "Non-veg",
       spicyLevel: 2,      
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_masala_dosa.jpg"
+      image: "/assets/images/dosa-idly-vada-pongal-puri.jpg"
     },
     {
       id: 3,
@@ -32,7 +32,6 @@ const MENU_ITEMS = {
       description: "Masala dosa with Mysore chutney",
       category: "Veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Masala_Dosa.jpg",
     },
     {
       id: 4,
@@ -41,7 +40,6 @@ const MENU_ITEMS = {
       description: "Paneer-filled masala dosa",
       category: "Veg",
       spicyLevel: 1,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Masala_Dosa.jpg",
     },
     {
       id: 5,
@@ -50,7 +48,6 @@ const MENU_ITEMS = {
       description: "Crispy dosa glazed with ghee",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/South_Indian_food_dosa.jpg",
     },
     {
       id: 6,
@@ -59,7 +56,6 @@ const MENU_ITEMS = {
       description: "Dosa layered with seasoned egg",
       category: "Non-veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/South_Indian_food_dosa.jpg",
     },
     {
       id: 7,
@@ -68,7 +64,6 @@ const MENU_ITEMS = {
       description: "Cheese-filled dosa",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cheese_mysore_masala_dosa.jpg",
     },
   ],
 
@@ -99,7 +94,7 @@ const MENU_ITEMS = {
       description: "Layered South Indian parotta",
       category: "Veg",
       spicyLevel: 0,   
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Famous_south_india_food_parotta.jpg"
+      image: "/assets/images/parotta.jpg"
 
     },
     {
@@ -109,7 +104,6 @@ const MENU_ITEMS = {
       description: "Spicy chilli tossed parotta",
       category: "Veg",
       spicyLevel: 3,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kothu_Parotta.jpg",
     },
     {
       id: 12,
@@ -118,7 +112,6 @@ const MENU_ITEMS = {
       description: "Shredded parotta tossed with spices",
       category: "Veg",
       spicyLevel: 3,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kothu_Parotta.jpg",
     },
   ],
 
@@ -140,7 +133,7 @@ const MENU_ITEMS = {
       description: "Paneer cooked in rich masala gravy",
       category: "Veg",
       spicyLevel: 2, 
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_butter_masala.jpg"
+      image: "/assets/images/dal.jpg"
 
     },
     {
@@ -173,7 +166,7 @@ const MENU_ITEMS = {
       description: "Crispy samosas crushed with chutneys",
       category: "Veg",
       spicyLevel: 2,     
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Samosa_Chaat.jpg"
+      image: "/assets/images/chana-samosa.jpg"
 
     },
     {
@@ -183,7 +176,6 @@ const MENU_ITEMS = {
       description: "Crispy puris with spiced pani",
       category: "Veg",
       spicyLevel: 3,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paani_Puri.jpg",
     },
     {
       id: 19,
@@ -192,7 +184,6 @@ const MENU_ITEMS = {
       description: "Sweet and tangy yogurt puris",
       category: "Veg",
       spicyLevel: 1,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dahi_paani_puri.JPG",
     },
     {
       id: 20,
@@ -201,7 +192,6 @@ const MENU_ITEMS = {
       description: "Sev layered chat with chutneys",
       category: "Veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dahi_Sev_Puri.jpg",
     },
     {
       id: 21,
@@ -210,7 +200,6 @@ const MENU_ITEMS = {
       description: "Chennai-style tangy beach snack",
       category: "Veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chaat-juhubeach.jpg",
     },
     {
       id: 22,
@@ -219,7 +208,6 @@ const MENU_ITEMS = {
       description: "Soft white peas ragda topped with chutneys",
       category: "Veg",
       spicyLevel: 2,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Bombay_style_ragda_pani_puri.jpg",
     },
     {
       id: 23,
@@ -228,7 +216,6 @@ const MENU_ITEMS = {
       description: "Crispy salted fries",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/French_fries.jpg",
     },
     {
       id: 24,
@@ -237,7 +224,6 @@ const MENU_ITEMS = {
       description: "Golden fried potato tots",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tater_Tots_%2850864711221%29.jpg",
     },
   ],
 
@@ -249,7 +235,6 @@ const MENU_ITEMS = {
       description: "Fresh lemon drink",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lemonade.jpg",
     },
     {
       id: 26,
@@ -258,7 +243,6 @@ const MENU_ITEMS = {
       description: "Coca-Cola",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coca-cola.jpg",
     },
     {
       id: 27,
@@ -267,7 +251,6 @@ const MENU_ITEMS = {
       description: "Orange soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fanta-Orange-Can-330ml_84177_%287116950883%29.jpg",
     },
     {
       id: 28,
@@ -276,7 +259,6 @@ const MENU_ITEMS = {
       description: "Lemon-lime soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/20220912_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%9D%B4%ED%8A%B8_%EC%BA%94.jpg",
     },
     {
       id: 29,
@@ -285,7 +267,6 @@ const MENU_ITEMS = {
       description: "Bottled water",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Bottled_water.jpg",
     },
   ],
 };
@@ -355,7 +336,7 @@ export default function Menu() {
             Our Menu
           </h1>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Explore South Indian favorites, street-food snacks, curries and refreshing drinks.
+            Explore South Indian favorites, street-food snacks and refreshing drinks.
           </p>
         </motion.div>
 

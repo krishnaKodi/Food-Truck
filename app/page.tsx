@@ -58,8 +58,6 @@ export default function Home() {
       {[0, 1, 2].map((index) => (
         <button
           key={index}
-          aria-label={`Go to ${["Introduction", "Why choose us", "Signature dishes"][index]} section`}
-          aria-current={currentSection === index ? "location" : undefined}
           className={`w-3 h-3 rounded-full transition-colors duration-200 ${
             currentSection === index ? "bg-primary" : "bg-gray-300"
           }`}
@@ -99,7 +97,7 @@ export default function Home() {
                 <span className="block text-accent"> Fresh from Our Truck</span>
               </h1>
               <p className="text-gray-700 mb-6 md:mb-8 text-base sm:text-lg">
-                Authentic Indian cuisine featuring South Indian specialties. Fresh Dosa, Parotta, Kothu Parotta, Goat Curry, and more
+                South Indian street food and favorites in Long Beach, California. Explore dosa, parotta, kothu parotta, curries and more
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button
@@ -148,7 +146,7 @@ export default function Home() {
               {
                 icon: <Truck className="h-6 w-6 text-accent" />,
                 title: "Special Events",
-                description: "Available for catering and events",
+                description: "Ask us about catering and events",
               },
             ].map((feature, index) => (
               <motion.div
@@ -192,7 +190,7 @@ export default function Home() {
                 {
                   name: "Kothu Parotta",
                   description: "Shredded parotta mixed with spiced vegetables and aromatic Indian spices",
-                  image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kothu_Parotta.jpg",
+                  image: "/assets/images/parotta.jpg",
                 },
                 {
                   name: "Goat Curry",
@@ -216,8 +214,8 @@ export default function Home() {
                 >
                   <div className="relative h-48 w-full">
                     <Image
-                      src={dish.image?.startsWith("http") ? dish.image : `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
-                      alt={`${dish.name} — representative food photograph`}
+                      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
+                      alt={dish.name}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -226,8 +224,8 @@ export default function Home() {
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="text-xl font-bold mb-2">{dish.name}</h3>
                     <p className="text-gray-600 mb-4 flex-grow">{dish.description}</p>
-                    <Link href="/menu" aria-label={`View the full menu, including ${dish.name}`} className="mt-auto">
-                      <Button className="w-full bg-primary text-black hover:bg-accent">View full menu</Button>
+                    <Link href="/menu" aria-label={`See ${dish.name} and the full menu`} className="mt-auto">
+                      <Button className="w-full bg-primary text-black hover:bg-accent">View Menu</Button>
                     </Link>
                   </div>
                 </motion.div>
