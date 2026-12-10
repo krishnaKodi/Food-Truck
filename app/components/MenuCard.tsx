@@ -83,7 +83,7 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         >
           <Image
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt={item.name}
+            alt=""
             fill
             className="object-cover transform hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -98,9 +98,9 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           {item.category}
         </div>
 
-        {/* Spicy Level Indicator */}
+        <p className="sr-only">{item.spicyLevel === 0 ? "No chili" : `Spice level ${item.spicyLevel} of 3`}</p>\n        {/* Spicy Level Indicator */}
         {item.spicyLevel > 0 && (
-          <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
+          <div aria-hidden="true" className="absolute top-2 right-2 z-10 flex items-center gap-1">
             {Array.from({ length: item.spicyLevel }).map((_, i) => (
               <motion.div
                 key={i}
