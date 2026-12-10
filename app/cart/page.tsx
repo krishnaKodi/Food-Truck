@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect } from "react"
 import { useCart } from "../context/CartContext"
 import { Button } from "@/components/ui/button"
 import { Trash2, Minus, Plus } from "lucide-react"
@@ -9,31 +9,13 @@ import { motion } from "framer-motion"
 
 export default function Cart() {
   const { cart, removeFromCart, clearCart, updateQuantity } = useCart()
-  const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
-  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
-
-  const handleCheckout = async () => {
-    setIsLoading(true)
-    try {
-      // Simulate a checkout process
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-      clearCart()
-      window.scrollTo(0, 0) // Scroll to top before navigation
-      router.push("/order-confirmation")
-    } catch (error) {
-      console.error("Error processing order:", error)
-      alert("There was an error processing your order. Please try again.")
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   const handleQuantityChange = (itemId: number, newQuantity: number) => {
     if (newQuantity < 1) {
@@ -45,16 +27,13 @@ export default function Cart() {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen pt-24 pb-12 bg-background">
+      <div className="min-h-screen bg-background pt-24 pb-12">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-3xl font-bold mb-6 text-black">Your Cart</h1>
-          <p className="text-gray-600">Your cart is empty.</p>
+          <h1 className="mb-6 text-3xl font-bold text-black">Your Cart</h1>
+          <p className="text-gray-700">Your cart is empty.</p>
           <Button
             className="mt-8 bg-primary text-black hover:bg-accent"
-            onClick={() => {
-              window.scrollTo(0, 0)
-              router.push("/menu")
-            }}
+            onClick={() => router.push("/menu")}
           >
             Browse Menu
           </Button>
@@ -64,9 +43,9 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-12 bg-background">
+    <div className="min-h-screen bg-background pt-24 pb-12">
       <div className="container mx-auto px-4">
-        <h1 className="text-3xl font-bold mb-6 text-black">Your Cart</h1>
+        <h1 className="mb-6 text-3xl font-bold text-black">Your Cart</h1>
         <div className="space-y-4">
           {cart.map((item) => (
             <motion.div
@@ -75,71 +54,77 @@ export default function Cart() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 bg-white rounded-lg shadow-sm gap-4"
+              className="flex flex-col items-start justify-between gap-4 rounded-lg bg-white p-4 shadow-sm sm:flex-row sm:items-center"
             >
               <div className="flex-grow">
-                <h3 className="font-bold text-black">{item.name}</h3>
-                <p className="text-primary text-lg">${(item.price * item.quantity).toFixed(2)}</p>
+                <h2 className="font-bold text-black">{item.name}</h2>
+                <p className="text-lg text-primary">${(item.price * item.quantity).toFixed(2)}</p>
               </div>
 
-              <div className="flex items-center gap-4 w-full sm:w-auto">
-                {/* Quantity Controls */}
-                <div className="flex items-center bg-muted rounded-lg p-1">
+              <div className="flex w-full items-center gap-4 sm:w-auto">
+                <div className="flex items-center rounded-lg bg-muted p-1" role="group" aria-label={`Quantity controls for ${item.name}`}>
                   <Button
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 shrink-0 hover:bg-primary/20"
+                    aria-label={`Decrease quantity of ${item.name}`}
                     onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
                   >
-                    <Minus className="h-4 w-4" />
+                    <Minus aria-hidden="true" className="h-4 w-4" />
                   </Button>
-                  <div className="w-12 text-center font-medium">{item.quantity}</div>
+                  <span className="w-12 text-center font-medium" aria-live="polite">{item.quantity}</span>
                   <Button
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 shrink-0 hover:bg-primary/20"
+                    aria-label={`Increase quantity of ${item.name}`}
                     onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
                   >
-                    <Plus className="h-4 w-4" />
+                    <Plus aria-hidden="true" className="h-4 w-4" />
                   </Button>
                 </div>
 
-                <Button variant="destructive" size="icon" className="shrink-0" onClick={() => removeFromCart(item.id)}>
-                  <Trash2 className="h-4 w-4" />
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  className="shrink-0"
+                  aria-label={`Remove ${item.name} from cart`}
+                  onClick={() => removeFromCart(item.id)}
+                >
+                  <Trash2 aria-hidden="true" className="h-4 w-4" />
                 </Button>
               </div>
             </motion.div>
           ))}
         </div>
-        <motion.div layout className="mt-8 space-y-4 bg-white p-6 rounded-lg shadow-sm">
-          <div className="flex justify-between items-center">
-            <span className="text-gray-600">Subtotal</span>
-            <span className="text-black font-medium">${total.toFixed(2)}</span>
+
+        <motion.div layout className="mt-8 space-y-4 rounded-lg bg-white p-6 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-gray-700">Subtotal</span>
+            <span className="font-medium text-black">${total.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-gray-600">Delivery Fee</span>
-            <span className="text-black font-medium">$0.00</span>
+          <div className="flex items-center justify-between">
+            <span className="text-gray-700">Delivery Fee</span>
+            <span className="font-medium text-black">Not available in this demo</span>
           </div>
           <div className="border-t pt-4">
-            <div className="flex justify-between items-center">
-              <span className="text-lg font-bold text-black">Total</span>
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-bold text-black">Estimated total</span>
               <span className="text-2xl font-bold text-black">${total.toFixed(2)}</span>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Button
-              size="lg"
-              onClick={handleCheckout}
-              disabled={isLoading}
-              className="w-full sm:w-auto bg-primary text-black hover:bg-accent transition-colors duration-200"
-            >
-              {isLoading ? "Processing..." : "Checkout"}
+          <div className="rounded-md border border-amber-700 bg-amber-50 p-4 text-sm text-amber-950" role="status">
+            This is a portfolio demonstration. Checkout and payment processing are not connected, and no order will be placed.
+          </div>
+          <div className="flex flex-col gap-4 pt-2 sm:flex-row">
+            <Button size="lg" disabled className="w-full cursor-not-allowed sm:w-auto">
+              Checkout unavailable in demo
             </Button>
             <Button
               variant="outline"
               size="lg"
               onClick={clearCart}
-              className="w-full sm:w-auto border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-200"
+              className="w-full border-primary text-primary transition-colors hover:bg-primary hover:text-black sm:w-auto"
             >
               Clear Cart
             </Button>
@@ -149,4 +134,3 @@ export default function Cart() {
     </div>
   )
 }
-

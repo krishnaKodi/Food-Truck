@@ -12,6 +12,7 @@ Local customers need to browse food and prices and find weekly locations. Event 
 - Use semantic structure, keyboard-accessible navigation, descriptive links, and readable content.
 - Demonstrate form labels, client-side validation, field-level errors, and an error summary.
 - Use properly attributed representative food images.
+- Keep prototype-only behavior clearly identified instead of implying that real orders or inquiries are processed.
 
 ## UX process and research
 
@@ -22,29 +23,32 @@ The repository contains the implementation and employer feedback that prompted t
 ## Information architecture
 
 - **Home:** Introduction, signature dishes, menu, and catering calls to action.
-- **Menu:** 29 items grouped into Dosa, Breads, Curries, Chat, and Drinks.
-- **Catering and contact:** Event inquiry form.
-- **Footer:** Weekly locations and map links.
+- **Menu:** 29 items grouped into Dosa, Breads, Curries, Chat, and Drinks, with working add-to-cart controls.
+- **Cart:** Client-side cart demonstration. Payment and order submission are not connected.
+- **Catering and contact:** Accessible client-side inquiry form demonstration. It validates fields but does not transmit or store submissions.
+- **Footer:** Weekly location examples and map links. Confirm schedule and addresses before relying on them.
 
 ## Design tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Background | `#F5F5F5` | Page background |
-| Foreground | `#333333` / `#1F2937` | Text |
-| Primary | `#FFD54F` | Turmeric yellow |
-| Accent | `#FFA000` | Amber accent |
-| Secondary | `#FFF9C4` | Section background |
-| Focus | `#1D4ED8` | Keyboard focus |
-| Error | `#991B1B` | Form errors |
+| Background | #F5F5F5 | Page background |
+| Foreground | #333333 / #1F2937 | Text |
+| Primary | #FFD54F | Turmeric yellow |
+| Accent | #FFA000 | Amber accent |
+| Secondary | #FFF9C4 | Section background |
+| Focus | #1D4ED8 | Keyboard focus |
+| Error | #991B1B | Form errors |
 
 ## Components and accessibility
 
-The project includes shared responsive header and footer components, semantic page structure, menu cards, descriptive link names, text-based spice labels, labelled form controls, and accessibility-related form feedback.
+The project includes a responsive header and footer, semantic page structure, a skip link, labelled navigation, accessible cart controls, menu cards, text-based spice labels, labelled form controls, and field-level plus summary form feedback. Menu option selectors use buttons, and cart quantity/removal controls have descriptive accessible names.
 
-The implementation aims to follow WCAG 2.1 AA practices. **axe and Lighthouse have not yet been run against this revision in a browser.** Do not claim zero axe violations or a Lighthouse score of 100 until those tests have been completed and documented.
+The implementation aims to follow WCAG 2.1 AA practices. **axe and Lighthouse have not yet been run against this revision in a browser.** Do not claim zero axe violations or a Lighthouse score of 100 until those tests have been completed and documented. A successful GitHub Pages build/deployment is not a substitute for an accessibility audit.
 
-The form demonstrates front-end validation only. It does not transmit or store requests. Connect a secure server-side endpoint and publish privacy and data-retention details before using it for real customer submissions.
+The catering form demonstrates front-end validation only. It does not transmit or store requests. Connect a secure server-side endpoint and publish privacy and data-retention details before using it for real customer submissions.
+
+The cart is also a front-end demonstration. It can add, update, and remove items, but it does not process payments or submit orders. A real checkout requires a secure order backend and payment provider.
 
 ## Technology
 
@@ -57,22 +61,20 @@ The form demonstrates front-end validation only. It does not transmit or store r
 
 ## Run locally
 
-```bash
-npm ci
-npm run dev
-```
+    npm ci
+    npm run dev
 
 Open http://localhost:3000.
 
 Build the project with:
 
-```bash
-npm run build
-```
+    npm run build
+
+GitHub Actions uses the committed npm lockfile (npm ci) to build and deploy the static export to GitHub Pages.
 
 ## Food image sources and attribution
 
-The menu uses images hosted on Wikimedia Commons through each file's `Special:FilePath` endpoint. These are remote images, not binary files committed to this repository.
+The menu uses images hosted on Wikimedia Commons through each file's Special:FilePath endpoint. These are remote images, not binary files committed to this repository.
 
 The images are representative photographs and are not claimed to be actual Fast Fusion dishes or business photography. The linked Commons pages are the places to confirm the original author and applicable reuse license.
 
@@ -96,8 +98,8 @@ The images are representative photographs and are not claimed to be actual Fast 
 | Tater Tots | [Tater Tots (50864711221).jpg](https://commons.wikimedia.org/wiki/File:Tater_Tots_(50864711221).jpg) | formulanone | CC BY-SA 2.0 |
 | Paneer Masala curry | [Paneer butter masala.jpg](https://commons.wikimedia.org/wiki/File:Paneer_butter_masala.jpg) | Ajay Amirth | CC BY-SA 4.0 |
 | Coca-Cola can | [Coca-cola.jpg](https://commons.wikimedia.org/wiki/File:Coca-cola.jpg) | 些細な日常 | CC BY-SA 4.0 |
-| Fanta can | [Fanta-Orange-Can-330ml 84177](https://commons.wikimedia.org/wiki/File:Fanta-Orange-Can-330ml_84177_(7116950883).jpg) | See Commons page | See Commons page |
-| Sprite can | [20220912 Sprite can.jpg](https://commons.wikimedia.org/wiki/File:20220912_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%82%A4%ED%8A%B8_%EC%BA%94.jpg) | Striker9498 | CC BY-SA 3.0 |
+| Fanta can | [Fanta-Orange-Can-330ml 84177](https://commons.wikimedia.org/wiki/File:Fanta-Orange-Can-330ml_(7116950883).jpg) | See Commons page | See Commons page |
+| Sprite can | [20220912 Sprite can.jpg](https://commons.wikimedia.org/wiki/File:20220912_%EC%8A%A4%ED%94%84%EB%9D%BC%EC%9D%B4%ED%8A%B8_%EC%BA%94.jpg) | Striker9498 | CC BY-SA 3.0 |
 
 Please review each individual Commons page before redistributing an image. Confirm its current author, license, and attribution requirements. Where an image is marked CC BY-SA, comply with its attribution and share-alike conditions. Brand and product photographs are illustrative only and do not imply sponsorship or endorsement.
 
@@ -105,13 +107,14 @@ Some photos are representative rather than exact photographs of each plated item
 
 ## Content notes
 
-Verify prices, weekly hours, and locations with the business before launch. Social profile links were removed because verified business URLs were not supplied. Delivery is not advertised.
+Verify prices, weekly hours, and locations with the business before launch. Generic social-media links have been removed; add only verified business profile URLs. Delivery is not advertised.
 
 ## Portfolio checklist
 
 - [ ] Add actual Figma wireframes and prototype.
 - [ ] Add genuine research and usability-test evidence.
-- [ ] Connect the form to a secure endpoint.
+- [ ] Connect the catering form to a secure endpoint.
+- [ ] Connect a secure order and payment workflow if online ordering is intended.
 - [ ] Run axe and Lighthouse on the deployed production build and record results.
 - [ ] Verify menu prices, hours, locations, and image rights.
 - [ ] Test keyboard, screen reader, zoom, and mobile behavior.
