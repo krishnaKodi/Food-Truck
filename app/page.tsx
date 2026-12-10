@@ -58,7 +58,7 @@ export default function Home() {
       {[0, 1, 2].map((index) => (
         <button
           key={index}
-          className={`w-3 h-3 rounded-full transition-colors duration-200 ${
+          aria-label={`Go to ${["Introduction", "Why choose us", "Signature dishes"][index]} section`}\n          aria-current={currentSection === index ? "location" : undefined}\n          className={`w-3 h-3 rounded-full transition-colors duration-200 ${
             currentSection === index ? "bg-primary" : "bg-gray-300"
           }`}
           onClick={() => scrollToSection(index)}
@@ -159,7 +159,7 @@ export default function Home() {
                 whileHover={{ scale: 1.05 }}
               >
                 <div className="bg-primary/20 p-4 rounded-full w-fit mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
+                <h2 className="text-xl font-bold mb-2">{feature.title}</h2>
                 <p className="text-gray-600">{feature.description}</p>
               </motion.div>
             ))}
@@ -190,7 +190,7 @@ export default function Home() {
                 {
                   name: "Kothu Parotta",
                   description: "Shredded parotta mixed with spiced vegetables and aromatic Indian spices",
-                  image: "",
+                  image: "/assets/images/parotta.jpg",
                 },
                 {
                   name: "Goat Curry",
@@ -215,7 +215,7 @@ export default function Home() {
                   <div className="relative h-48 w-full">
                     <Image
                       src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
-                      alt={dish.name}
+                      alt=""
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
