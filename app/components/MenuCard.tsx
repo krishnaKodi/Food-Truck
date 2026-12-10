@@ -102,26 +102,7 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         <div className="absolute top-2 right-2 z-10 rounded bg-white/90 px-2 py-1 text-xs font-semibold text-gray-900">
           Spice: {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel}/3)
         </div>
-        {item.spicyLevel > 0 && (
-          <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
-            {Array.from({ length: item.spicyLevel }).map((_, i) => (
-              <motion.div
-                key={i}
-                animate={{
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 0.5,
-                  repeat: Number.POSITIVE_INFINITY,
-                  repeatType: "reverse",
-                  delay: i * 0.1,
-                }}
-              >
-                🌶️
-              </motion.div>
-            ))}
-          </div>
-        )}
+
       </div>
 
       {/* Content Section */}
