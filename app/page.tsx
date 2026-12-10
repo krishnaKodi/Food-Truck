@@ -224,8 +224,8 @@ export default function Home() {
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="text-xl font-bold mb-2">{dish.name}</h3>
                     <p className="text-gray-600 mb-4 flex-grow">{dish.description}</p>
-                    <Link href="/menu" className="mt-auto">
-                      <Button className="w-full bg-primary text-black hover:bg-accent">View Menu</Button>
+                    <Link href="/menu" aria-label={`View the full menu, including ${dish.name}`} className="mt-auto">
+                      <Button className="w-full bg-primary text-black hover:bg-accent">View full menu</Button>
                     </Link>
                   </div>
                 </motion.div>
