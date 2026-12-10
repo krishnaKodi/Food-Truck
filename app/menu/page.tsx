@@ -140,7 +140,7 @@ const MENU_ITEMS = {
       description: "Paneer cooked in rich masala gravy",
       category: "Veg",
       spicyLevel: 2, 
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneerbuttermasala.JPG"
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Paneer_Masala_Dosa.jpg"
 
     },
     {
@@ -267,7 +267,7 @@ const MENU_ITEMS = {
       description: "Orange soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fanta_bottle.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fanta_in_bottle.jpg",
     },
     {
       id: 28,
@@ -276,7 +276,7 @@ const MENU_ITEMS = {
       description: "Lemon-lime soda",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sprite_bottle.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sprite_bottle.JPG",
     },
     {
       id: 29,
@@ -285,7 +285,7 @@ const MENU_ITEMS = {
       description: "Bottled water",
       category: "Veg",
       spicyLevel: 0,
-      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Water_bottle.jpg",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Bottled_water.jpg",
     },
   ],
 };
