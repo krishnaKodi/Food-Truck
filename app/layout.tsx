@@ -29,10 +29,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={cn(notoSans.className, "min-h-screen bg-background text-foreground antialiased")}>
+      <body className={cn(notoSans.className, "min-h-screen bg-background text-foreground antialiased")}><a href="#main-content" className="skip-link">Skip to main content</a>
         <CartProvider>
           <Header />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
         </CartProvider>
       </body>
