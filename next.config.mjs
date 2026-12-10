@@ -1,10 +1,14 @@
 /** @type {import('next').NextConfig} */
 const isProd = process.env.NODE_ENV === 'production'
+const basePath = isProd ? '/Food-Truck' : ''
 
 const nextConfig = {
   output: 'export',
-  basePath: isProd ? '/Food-Truck' : '',
+  basePath,
   assetPrefix: isProd ? '/Food-Truck/' : '',
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

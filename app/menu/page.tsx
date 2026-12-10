@@ -14,7 +14,7 @@ const MENU_ITEMS = {
       description: "Crispy dosa stuffed with goat keema",
       category: "Non-veg",
       spicyLevel: 2,
-      image: "/assets/images/Keema dosa with coconut and red chutney.jpg"
+      image: "/assets/images/keema-dosa.jpg"
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ const MENU_ITEMS = {
       description: "South Indian chicken curry folded in dosa",
       category: "Non-veg",
       spicyLevel: 2,      
-      image: "/assets/images/Dosa, idly, vada, pongal, puri with coconut, red and green chutney.jpg"
+      image: "/assets/images/dosa-idly-vada-pongal-puri.jpg"
     },
     {
       id: 3,
@@ -123,7 +123,7 @@ const MENU_ITEMS = {
       description: "Creamy tomato-based chicken curry",
       category: "Non-veg",
       spicyLevel: 2,     
-      image: "/assets/images/Butter chicken.jpg"
+      image: "/assets/images/butter-chicken.jpg"
 
     },
     {

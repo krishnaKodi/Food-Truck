@@ -82,7 +82,7 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           transition={{ duration: 0.5 }}
         >
           <Image
-            src={item.image || "/placeholder.svg"}
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
             alt={item.name}
             fill
             className="object-cover transform hover:scale-105 transition-transform duration-300"
