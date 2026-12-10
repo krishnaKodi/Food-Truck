@@ -82,8 +82,8 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           transition={{ duration: 0.5 }}
         >
           <Image
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt="" aria-hidden="true"
+            src={item.image?.startsWith("http") ? item.image : `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
+            alt={`${item.name} — representative menu photograph`}
             fill
             className="object-cover transform hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
