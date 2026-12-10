@@ -214,7 +214,7 @@ export default function Home() {
                 >
                   <div className="relative h-48 w-full">
                     <Image
-                      src={dish.image || "/placeholder.svg"}
+                      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
                       alt={dish.name}
                       fill
                       className="object-cover"

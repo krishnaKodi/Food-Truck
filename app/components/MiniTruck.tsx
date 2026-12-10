@@ -17,7 +17,7 @@ export default function MiniTruck() {
         ease: "easeInOut",
       }}
     >
-      <Image src="/assets/images/truck.png" alt="Food Truck" width={32} height={32} className="object-contain" />
+      <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/truck.png`} alt="Food Truck" width={32} height={32} className="object-contain" />
     </motion.div>
   )
 }
