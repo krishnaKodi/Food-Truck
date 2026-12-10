@@ -7,9 +7,9 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-xl font-bold mb-4">Authentic Indian Food Truck</h3>
+            <h3 className="text-xl font-bold mb-4">Fast Fusion Food Truck</h3>
             <p className="text-foreground text-sm">
-              Authentic Indian food truck in Long Beach. Specializing in Dosa, Parotta, Kothu Parotta, Goat Curry, Samosa Chat, and traditional street food. Premium quality, authentic recipes.
+              South Indian street food in Long Beach, California. Explore dosa, parotta, curries and beloved street-food favorites.
             </p>
           </div>
             <div>
