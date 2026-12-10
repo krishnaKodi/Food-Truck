@@ -3,46 +3,23 @@ module.exports = {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "*.{js,ts,jsx,tsx,mdx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
+    container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
     extend: {
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        background: "#F5F5F5", // Light grayish background
+        background: "#F5F5F5",
         foreground: "#333333",
-        primary: {
-          DEFAULT: "#FFD54F", // Turmeric yellow
-          foreground: "#000000",
-        },
-        secondary: {
-          DEFAULT: "#FFF9C4", // Very light yellow
-          foreground: "#000000",
-        },
-        accent: {
-          DEFAULT: "#8A4B00", // Dark amber with readable text contrast
-          foreground: "#000000",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "#FAFAFA", // Very light gray
-          foreground: "#666666",
-        },
+        primary: { DEFAULT: "#FFD54F", foreground: "#000000" },
+        secondary: { DEFAULT: "#FFF9C4", foreground: "#000000" },
+        // Dark amber keeps accent text readable on both white and pale-yellow surfaces.
+        accent: { DEFAULT: "#663800", foreground: "#FFFFFF" },
+        destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--destructive-foreground))" },
+        muted: { DEFAULT: "#FAFAFA", foreground: "#666666" },
       },
-      borderRadius: {
-        "4xl": "2rem",
-      },
+      borderRadius: { "4xl": "2rem" },
     },
   },
   plugins: [require("tailwindcss-animate")],
 }
-
