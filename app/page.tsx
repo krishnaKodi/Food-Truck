@@ -192,7 +192,7 @@ export default function Home() {
                 {
                   name: "Kothu Parotta",
                   description: "Shredded parotta mixed with spiced vegetables and aromatic Indian spices",
-                  image: "/assets/images/parotta.jpg",
+                  image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kothu_Parotta.jpg",
                 },
                 {
                   name: "Goat Curry",
@@ -216,7 +216,7 @@ export default function Home() {
                 >
                   <div className="relative h-48 w-full">
                     <Image
-                      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
+                      src={dish.image?.startsWith("http") ? dish.image : `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${dish.image || "/placeholder.svg"}`}
                       alt=""
                       fill
                       className="object-cover"
