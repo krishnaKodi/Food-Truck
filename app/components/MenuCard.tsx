@@ -39,26 +39,18 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
 
   const handleAddToCart = () => {
-    /* 
     if (customizable && selectedOption) {
       addToCart({
-        id: item.id * 100 + selectedOption.id, // Create a unique ID for each option
+        id: item.id * 100 + selectedOption.id,
         name: `${item.name} (${selectedOption.name})`,
         price: selectedOption.price,
       })
     } else {
-      addToCart(item)
+      addToCart({ id: item.id, name: item.name, price: item.price })
     }
-    */
 
     setShowConfirmation(true)
-    setTimeout(() => setShowConfirmation(false), 2000)
-  }
-
-  const toggleOptions = () => {
-    if (customizable) {
-      setIsOptionsOpen(!isOptionsOpen)
-    }
+    window.setTimeout(() => setShowConfirmation(false), 1800)
   }
 
   const selectOption = (option: CustomizableOption) => {
@@ -68,12 +60,11 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
 
   return (
     <motion.div
-      className="relative flex flex-col bg-white rounded-xl shadow-md overflow-hidden h-full"
+      ref={cardRef}
+      className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-md"
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2 }}
-      ref={cardRef}
     >
-      {/* Food Image Section */}
       <div className="relative h-0 pb-[70%]">
         <motion.div
           className="absolute inset-0"
@@ -83,69 +74,68 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         >
           <Image
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt={item.image ? `Representative food photograph for ${item.name}` : `Illustrative image for ${item.name}`} 
+            alt={`Representative food photograph for ${item.name}`}
             fill
-            className="object-cover transform hover:scale-105 transition-transform duration-300"
+            className="transform object-cover transition-transform duration-300 hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </motion.div>
 
-        {/* Category Badge */}
         <div
-          className={`absolute top-2 left-2 z-10 px-3 py-1 rounded-full text-sm font-semibold shadow-md
-          ${item.category === "Veg" ? "bg-green-600 text-white" : "bg-red-600 text-white"}`}
+          className={`absolute top-2 left-2 z-10 rounded-full px-3 py-1 text-sm font-semibold shadow-md ${
+            item.category === "Veg" ? "bg-green-700 text-white" : "bg-red-700 text-white"
+          }`}
         >
           {item.category}
         </div>
-
-        {/* Spicy Level Indicator */}
-        <div className="absolute top-2 right-2 z-10 rounded bg-white/90 px-2 py-1 text-xs font-semibold text-gray-900">
+        <div className="absolute top-2 right-2 z-10 rounded bg-white/95 px-2 py-1 text-xs font-semibold text-gray-950">
           Spice: {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel}/3)
         </div>
-
       </div>
 
-      {/* Content Section */}
-      <div className="p-6 flex-1 flex flex-col">
-        <div className="flex justify-between items-start mb-2">
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-2 flex items-start justify-between gap-3">
           <h3 className="text-xl font-bold text-black">{item.name}</h3>
           <span className="text-xl font-bold text-accent">
             ${customizable && selectedOption ? selectedOption.price.toFixed(2) : item.price.toFixed(2)}
           </span>
         </div>
-        <p className="text-gray-600 text-sm mb-4 flex-1">{item.description}</p>
+        <p className="mb-4 flex-1 text-sm text-gray-700">{item.description}</p>
 
-        {/* Options Dropdown for customizable items */}
-        {customizable && item.options && (
+        {customizable && item.options && item.options.length > 0 && (
           <div className="mb-4">
-            <div
-              className="border border-gray-300 rounded-md p-3 flex justify-between items-center cursor-pointer"
-              onClick={toggleOptions}
+            <button
+              type="button"
+              className="flex w-full items-center justify-between rounded-md border border-gray-400 p-3 text-left text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              onClick={() => setIsOptionsOpen((open) => !open)}
+              aria-expanded={isOptionsOpen}
             >
               <span>{selectedOption?.name || "Select option"}</span>
-              {isOptionsOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-            </div>
+              {isOptionsOpen ? <ChevronUp aria-hidden="true" size={20} /> : <ChevronDown aria-hidden="true" size={20} />}
+            </button>
 
             <AnimatePresence>
               {isOptionsOpen && (
                 <motion.div
-                  className="border border-gray-300 border-t-0 rounded-b-md overflow-hidden"
+                  className="overflow-hidden rounded-b-md border border-t-0 border-gray-300"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
                   {item.options.map((option) => (
-                    <div
+                    <button
                       key={option.id}
-                      className={`p-3 cursor-pointer hover:bg-gray-100 ${selectedOption?.id === option.id ? "bg-primary/20" : ""}`}
+                      type="button"
+                      className={`flex w-full items-center justify-between p-3 text-left text-gray-950 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset ${
+                        selectedOption?.id === option.id ? "bg-primary/20" : ""
+                      }`}
                       onClick={() => selectOption(option)}
+                      aria-pressed={selectedOption?.id === option.id}
                     >
-                      <div className="flex justify-between">
-                        <span>{option.name}</span>
-                        <span>${option.price.toFixed(2)}</span>
-                      </div>
-                    </div>
+                      <span>{option.name}</span>
+                      <span>${option.price.toFixed(2)}</span>
+                    </button>
                   ))}
                 </motion.div>
               )}
@@ -153,60 +143,32 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           </div>
         )}
 
-        {/* Add to Cart button removed temporarily - functionality code kept intact */}
-        {/* 
         <Button
+          type="button"
           onClick={handleAddToCart}
-          className="w-full bg-primary text-black hover:bg-accent transition-colors duration-200 mt-auto"
+          disabled={customizable && (!item.options || item.options.length > 0 && !selectedOption)}
+          className="mt-auto w-full bg-primary text-black transition-colors duration-200 hover:bg-accent"
           size="sm"
         >
           Add to Cart
-          <Plus className="ml-2 h-4 w-4" />
         </Button>
-        */}
-       {/*
-        <Button disabled className="w-full bg-gray-300 text-gray-600 mt-auto cursor-not-allowed" size="sm">
-          Ordering Coming Soon
-        </Button>    */}
       </div>
 
-      {/* Add to Cart Animation - Centered on card */}
       <AnimatePresence>
         {showConfirmation && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <motion.div
-              className="bg-black/80 text-white px-6 py-3 rounded-lg flex items-center gap-3 whitespace-nowrap z-50"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            >
-              <div className="flex items-center">
-                <motion.div
-                  className="w-8 h-8 relative flex items-center justify-center"
-                  animate={{
-                    rotate: [0, 10, -10, 0],
-                  }}
-                  transition={{
-                    duration: 0.5,
-                    times: [0, 0.2, 0.8, 1],
-                  }}
-                >
-                  <Image
-                    src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/truck.png`}
-                    alt="Food Truck"
-                    width={32}
-                    height={32}
-                    className="object-contain"
-                  />
-                </motion.div>
-                <span className="ml-2">Added to Cart!</span>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-none absolute inset-x-4 bottom-4 z-50 rounded-lg bg-gray-950 px-4 py-3 text-center font-semibold text-white shadow-lg"
+            initial={{ y: 12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 12, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            Added {item.name} to your cart.
+          </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
   )
 }
-
