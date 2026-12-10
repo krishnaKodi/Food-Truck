@@ -62,7 +62,7 @@ export default function Cart() {
               </div>
 
               <div className="flex w-full items-center gap-4 sm:w-auto">
-                <div className="flex items-center rounded-lg bg-muted p-1" aria-label={`Quantity controls for ${item.name}`}>
+                <div className="flex items-center rounded-lg bg-muted p-1" role="group" aria-label={`Quantity controls for ${item.name}`}>
                   <Button
                     variant="ghost"
                     size="icon"
@@ -109,7 +109,7 @@ export default function Cart() {
           </div>
           <div className="border-t pt-4">
             <div className="flex items-center justify-between">
-              <span className="text-lg font-bold text-black">Subtotal</span>
+              <span className="text-lg font-bold text-black">Estimated total</span>
               <span className="text-2xl font-bold text-black">${total.toFixed(2)}</span>
             </div>
           </div>
