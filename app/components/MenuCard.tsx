@@ -83,7 +83,7 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         >
           <Image
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt=""
+            alt="" aria-hidden="true"
             fill
             className="object-cover transform hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
