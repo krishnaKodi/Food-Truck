@@ -82,8 +82,8 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           transition={{ duration: 0.5 }}
         >
           <Image
-            src={item.image?.startsWith("http") ? item.image : `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt={`${item.name} — representative menu photograph`}
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
+            alt={item.image ? `Representative food photograph for ${item.name}` : `Illustrative image for ${item.name}`} 
             fill
             className="object-cover transform hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -98,27 +98,11 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           {item.category}
         </div>
 
-        <p className="sr-only">{item.spicyLevel === 0 ? "No chili" : `Spice level ${item.spicyLevel} of 3`}</p>\n        {/* Spicy Level Indicator */}
-        {item.spicyLevel > 0 && (
-          <div aria-hidden="true" className="absolute top-2 right-2 z-10 flex items-center gap-1">
-            {Array.from({ length: item.spicyLevel }).map((_, i) => (
-              <motion.div
-                key={i}
-                animate={{
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 0.5,
-                  repeat: Number.POSITIVE_INFINITY,
-                  repeatType: "reverse",
-                  delay: i * 0.1,
-                }}
-              >
-                🌶️
-              </motion.div>
-            ))}
-          </div>
-        )}
+        {/* Spicy Level Indicator */}
+        <div className="absolute top-2 right-2 z-10 rounded bg-white/90 px-2 py-1 text-xs font-semibold text-gray-900">
+          Spice: {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel}/3)
+        </div>
+
       </div>
 
       {/* Content Section */}
