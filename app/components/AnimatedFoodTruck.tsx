@@ -70,8 +70,8 @@ export default function AnimatedFoodTruck() {
           }}
         >
           <Image
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/fast-fusion-indian-truck.svg`}
-            alt="Illustration of the Fast Fusion food truck"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/fast-fusion-food-truck.jpg`}
+            alt="Yellow Fast Fusion South Indian food truck with traditional Indian decorative artwork"
             fill
             className="object-contain scale-110 sm:scale-125 md:scale-[1.35] -ml-4 sm:-ml-6 md:-ml-8 md:-mt-4"
             priority
