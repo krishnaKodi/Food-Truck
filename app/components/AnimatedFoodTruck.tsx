@@ -71,7 +71,7 @@ export default function AnimatedFoodTruck() {
         >
           <Image
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/truck.png`}
-            alt="" aria-hidden="true"
+            alt="Illustration of the Fast Fusion food truck"
             fill
             className="object-contain scale-110 sm:scale-125 md:scale-[1.35] -ml-4 sm:-ml-6 md:-ml-8 md:-mt-4"
             priority
