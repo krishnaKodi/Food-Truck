@@ -14,7 +14,7 @@ try {
     const url = new URL(path, baseUrl).toString()
     await page.goto(url, { waitUntil: "networkidle", timeout: 60000 })
     const language = await page.locator("html").getAttribute("lang")
-    const results = await new AxeBuilder({ page })
+    let results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze()
 
@@ -25,11 +25,15 @@ try {
     }
     if (path === "contact") {
       await page.getByRole("button", { name: "Review catering request" }).click()
+      await page.waitForSelector('[aria-invalid="true"]')
       formErrorState = {
-        summaryVisible: await page.getByRole("alert").count() === 1,
+        summaryVisible: await page.getByRole("alert").isVisible(),
         invalidFieldCount: await page.locator("[aria-invalid=\"true\"]").count(),
         errorLinks: await page.locator("[role=\"alert\"] a").count(),
       }
+      results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze()
     }
 
     const pageResult = {
