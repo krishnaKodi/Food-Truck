@@ -41,11 +41,29 @@ The repository contains the implementation and employer feedback that prompted t
 | Focus | #1D4ED8 | Keyboard focus |
 | Error | #991B1B | Form errors |
 
+## Accessibility audit results
+
+**Latest automated audit:** December 10, 2026 (Pacific time)  
+**Pages tested:** Home, Menu, and Catering/Contact  
+**Tools:** axe-core with WCAG 2.1 A/AA rules; Lighthouse accessibility category
+
+| Page | axe violations | Lighthouse accessibility |
+| --- | ---: | ---: |
+| Home | 0 | 100/100 |
+| Menu | 0 | 100/100 |
+| Catering/Contact | 0 | 100/100 |
+
+Additional automated checks confirmed the document language is `en` on all three pages, all 29 Add to Cart buttons have dish-specific accessible names, and an incomplete catering form submission displays an error summary, marks six required fields invalid, and provides six links to the affected fields. axe was also run on the resulting form-error state.
+
+[View the successful audit workflow](https://github.com/krishnaKodi/Food-Truck/actions/runs/48684020255) · [Download the axe and Lighthouse reports](https://github.com/krishnaKodi/Food-Truck/actions/runs/48684020255/artifacts/16474420025)
+
+These are automated results, not a certification of WCAG conformance. Manual keyboard, screen-reader, zoom, and assistive-technology testing should still be performed before describing the site as fully WCAG 2.1 AA conformant.
+
 ## Components and accessibility
 
 The project includes a responsive header and footer, semantic page structure, a skip link, labelled navigation, text-only menu cards, dish-specific add-to-cart accessible names, labelled form controls, and field-level plus summary form feedback. Menu option selectors use buttons, and cart quantity/removal controls have descriptive accessible names.
 
-The implementation aims to follow WCAG 2.1 AA practices. The GitHub Actions accessibility workflow is configured to run axe and Lighthouse against the deployed site after a successful deployment. See its latest run and uploaded report artifact for measured results once the workflow has completed. A Lighthouse score alone does not establish WCAG conformance; manual keyboard, screen-reader, zoom, and form-error testing remains necessary.
+The implementation aims to follow WCAG 2.1 AA practices. The latest deployed-site axe and Lighthouse results are recorded in the Accessibility audit results section above. A Lighthouse score alone does not establish WCAG conformance; manual keyboard, screen-reader, zoom, and form-error testing remains necessary.
 
 The catering form demonstrates front-end validation only. It does not transmit or store requests. Connect a secure server-side endpoint and publish privacy and data-retention details before using it for real customer submissions.
 
