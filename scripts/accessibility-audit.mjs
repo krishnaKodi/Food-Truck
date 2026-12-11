@@ -10,7 +10,8 @@ let hasViolations = false
 
 try {
   for (const path of paths) {
-    const page = await browser.newPage()
+    const context = await browser.newContext()
+    const page = await context.newPage()
     const url = new URL(path, baseUrl).toString()
     await page.goto(url, { waitUntil: "networkidle", timeout: 60000 })
     const language = await page.locator("html").getAttribute("lang")
@@ -69,7 +70,7 @@ try {
         affectedNodes: pageResult.violations.reduce((sum, v) => sum + v.affectedNodeCount, 0),
       }),
     )
-    await page.close()
+    await context.close()
   }
 } finally {
   await browser.close()
