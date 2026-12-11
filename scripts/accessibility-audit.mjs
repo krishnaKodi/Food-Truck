@@ -1,0 +1,57 @@
+import { chromium } from "playwright"
+import AxeBuilder from "@axe-core/playwright"
+import { writeFile } from "node:fs/promises"
+
+const baseUrl = process.env.AUDIT_BASE_URL || "https://krishnakodi.github.io/Food-Truck"
+const paths = ["/", "/menu/", "/contact/"]
+const browser = await chromium.launch({ headless: true })
+const report = { baseUrl, generatedAt: new Date().toISOString(), pages: [] }
+let hasViolations = false
+
+try {
+  for (const path of paths) {
+    const page = await browser.newPage()
+    const url = new URL(path, baseUrl).toString()
+    await page.goto(url, { waitUntil: "networkidle", timeout: 60000 })
+    const language = await page.locator("html").getAttribute("lang")
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze()
+
+    const pageResult = {
+      url,
+      language,
+      languagePresent: Boolean(language),
+      violations: results.violations.map(({ id, impact, help, helpUrl, nodes }) => ({
+        id,
+        impact,
+        help,
+        helpUrl,
+        affectedNodeCount: nodes.length,
+        nodes: nodes.map((node) => ({
+          target: node.target,
+          summary: node.failureSummary,
+        })),
+      })),
+      passes: results.passes.length,
+      incomplete: results.incomplete.length,
+    }
+    report.pages.push(pageResult)
+    if (!pageResult.languagePresent || pageResult.violations.length > 0) hasViolations = true
+    console.log(
+      JSON.stringify({
+        page: url,
+        language,
+        axePasses: pageResult.passes,
+        violations: pageResult.violations.length,
+        affectedNodes: pageResult.violations.reduce((sum, v) => sum + v.affectedNodeCount, 0),
+      }),
+    )
+    await page.close()
+  }
+} finally {
+  await browser.close()
+}
+
+await writeFile("axe-report.json", JSON.stringify(report, null, 2))
+if (hasViolations) process.exitCode = 1
