@@ -14,7 +14,7 @@ const MENU_ITEMS = {
       description: "Crispy dosa stuffed with goat keema",
       category: "Non-veg",
       spicyLevel: 2,
-      image: "/assets/images/keema-dosa.jpg"
+
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ const MENU_ITEMS = {
       description: "South Indian chicken curry folded in dosa",
       category: "Non-veg",
       spicyLevel: 2,      
-      image: "/assets/images/dosa-idly-vada-pongal-puri.jpg"
+
     },
     {
       id: 3,
@@ -75,7 +75,7 @@ const MENU_ITEMS = {
       description: "Soft naan brushed with butter",
       category: "Veg",
       spicyLevel: 0,    
-      image: "/assets/images/naan.jpg"
+
     },
     {
       id: 9,
@@ -84,7 +84,6 @@ const MENU_ITEMS = {
       description: "Garlic flavored naan",
       category: "Veg",
       spicyLevel: 1,     
-      image: "/assets/images/naan.jpg"
 
     },
     {
@@ -94,7 +93,6 @@ const MENU_ITEMS = {
       description: "Layered South Indian parotta",
       category: "Veg",
       spicyLevel: 0,   
-      image: "/assets/images/parotta.jpg"
 
     },
     {
@@ -123,7 +121,6 @@ const MENU_ITEMS = {
       description: "Creamy tomato-based chicken curry",
       category: "Non-veg",
       spicyLevel: 2,     
-      image: "/assets/images/butter-chicken.jpg"
 
     },
     {
@@ -133,7 +130,6 @@ const MENU_ITEMS = {
       description: "Paneer cooked in rich masala gravy",
       category: "Veg",
       spicyLevel: 2, 
-      image: "/assets/images/dal.jpg"
 
     },
     {
@@ -143,7 +139,6 @@ const MENU_ITEMS = {
       description: "Slow-cooked goat curry",
       category: "Non-veg",
       spicyLevel: 3,
-      image: "/assets/images/goat-curry.jpg"
 
     },
     {
@@ -153,7 +148,6 @@ const MENU_ITEMS = {
       description: "Classic lentil curry",
       category: "Veg",
       spicyLevel: 1,   
-      image: "/assets/images/dal.jpg"
 
     },
   ],
@@ -166,7 +160,6 @@ const MENU_ITEMS = {
       description: "Crispy samosas crushed with chutneys",
       category: "Veg",
       spicyLevel: 2,     
-      image: "/assets/images/chana-samosa.jpg"
 
     },
     {
@@ -209,6 +202,9 @@ const MENU_ITEMS = {
       category: "Veg",
       spicyLevel: 2,
     },
+  ],
+
+  sides: [
     {
       id: 23,
       name: "French Fries",
@@ -319,7 +315,8 @@ export default function Menu() {
     { id: "dosa", name: "Dosa", icon: "🫔" },
     { id: "breads", name: "Breads", icon: "🫓" },
     { id: "curries", name: "Curries", icon: "🥘" },
-    { id: "chat", name: "Chat", icon: "🍛" },
+    { id: "chat", name: "Chaat", icon: "🥣" },
+    { id: "sides", name: "Sides", icon: "🍟" },
     { id: "drinks", name: "Drinks", icon: "🥤" },
   ];
 
