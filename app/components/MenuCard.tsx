@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, useRef } from "react"
-import Image from "next/image"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { useCart } from "../context/CartContext"
@@ -18,7 +17,6 @@ type MenuItem = {
   name: string
   price: number
   description: string
-  image: string
   category: string
   spicyLevel: number
   options?: CustomizableOption[]
@@ -36,7 +34,6 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
   const [selectedOption, setSelectedOption] = useState<CustomizableOption | null>(
     item.options && item.options.length > 0 ? item.options[0] : null,
   )
-  const cardRef = useRef<HTMLDivElement>(null)
 
   const handleAddToCart = () => {
     if (customizable && selectedOption) {
@@ -48,7 +45,6 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
     } else {
       addToCart({ id: item.id, name: item.name, price: item.price })
     }
-
     setShowConfirmation(true)
     window.setTimeout(() => setShowConfirmation(false), 1800)
   }
@@ -59,38 +55,20 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
   }
 
   return (
-    <motion.div
-      ref={cardRef}
-      className="relative flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-md"
-      whileHover={{ scale: 1.02 }}
+    <motion.article
+      className="relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md"
+      whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
     >
-      <div className="relative h-0 pb-[70%]">
-        <motion.div
-          className="absolute inset-0"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Image
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${item.image || "/placeholder.svg"}`}
-            alt={`Representative food photograph for ${item.name}`}
-            fill
-            className="transform object-cover transition-transform duration-300 hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-        </motion.div>
-
-        <div
-          className={`absolute top-2 left-2 z-10 rounded-full px-3 py-1 text-sm font-semibold shadow-md ${
-            item.category === "Veg" ? "bg-green-700 text-white" : "bg-red-700 text-white"
-          }`}
-        >
+      <div className="flex items-center justify-between gap-3 border-b border-gray-100 bg-amber-50 px-6 py-4">
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${
+          item.category === "Veg" ? "bg-green-700 text-white" : "bg-red-700 text-white"
+        }`}>
           {item.category}
-        </div>
-        <div className="absolute top-2 right-2 z-10 rounded bg-white/95 px-2 py-1 text-xs font-semibold text-gray-950">
+        </span>
+        <span className="rounded bg-white px-2 py-1 text-xs font-semibold text-gray-950">
           Spice: {item.spicyLevel === 0 ? "No chili" : item.spicyLevel === 1 ? "Mild" : item.spicyLevel === 2 ? "Medium" : "Hot"} ({item.spicyLevel}/3)
-        </div>
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -108,6 +86,7 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
               type="button"
               className="flex w-full items-center justify-between rounded-md border border-gray-400 p-3 text-left text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               onClick={() => setIsOptionsOpen((open) => !open)}
+              aria-label={`Choose an option for ${item.name}`}
               aria-expanded={isOptionsOpen}
             >
               <span>{selectedOption?.name || "Select option"}</span>
@@ -146,7 +125,8 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
         <Button
           type="button"
           onClick={handleAddToCart}
-          disabled={customizable && (!item.options || item.options.length > 0 && !selectedOption)}
+          disabled={customizable && (!item.options || (item.options.length > 0 && !selectedOption))}
+          aria-label={`Add ${item.name} to cart`}
           className="mt-auto w-full bg-primary text-black transition-colors duration-200 hover:bg-accent"
           size="sm"
         >
@@ -169,6 +149,6 @@ export function MenuCard({ item, customizable = false }: MenuCardProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </motion.article>
   )
 }
