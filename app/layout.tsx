@@ -1,15 +1,9 @@
 import "./globals.css"
-import { Noto_Sans } from "next/font/google"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import { CartProvider } from "./context/CartContext"
 import { cn } from "@/lib/utils"
 import type React from "react"
-
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-})
 
 export const metadata = {
   title: "Fast Fusion Food Truck | South Indian Street Food in Long Beach",
@@ -35,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={cn(notoSans.className, "min-h-screen bg-background text-foreground antialiased")}><a href="#main-content" className="skip-link">Skip to main content</a>
+      <body className={cn("min-h-screen bg-background text-foreground antialiased font-sans")}><a href="#main-content" className="skip-link">Skip to main content</a>
         <CartProvider>
           <Header />
           <main id="main-content" tabIndex={-1}>{children}</main>
