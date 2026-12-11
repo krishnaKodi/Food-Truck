@@ -1,0 +1,64 @@
+name: Accessibility audit
+
+on:
+  workflow_run:
+    workflows: ["Deploy Next.js to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser audit tools
+        run: |
+          npm install --no-save --legacy-peer-deps playwright @axe-core/playwright lighthouse
+          npx playwright install --with-deps chromium
+      - name: Run axe WCAG 2.1 AA audit
+        env:
+          AUDIT_BASE_URL: https://krishnakodi.github.io/Food-Truck
+        run: node scripts/accessibility-audit.mjs
+      - name: Run Lighthouse accessibility audits
+        env:
+          AUDIT_BASE_URL: https://krishnakodi.github.io/Food-Truck
+        run: |
+          mkdir -p lighthouse-reports
+          CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          for route in "" "menu/" "contact/"; do
+            name="${route:-home}"
+            name="${name%/}"
+            npx lighthouse "${AUDIT_BASE_URL}/${route}" \
+              --chrome-path="$CHROME_PATH" \
+              --chrome-flags="--headless --no-sandbox" \
+              --only-categories=accessibility \
+              --output=json \
+              --output-path="lighthouse-reports/${name}.json"
+          done
+      - name: Summarize Lighthouse scores
+        if: always()
+        run: |
+          node - <<'NODE'
+          const fs = require('fs')
+          for (const file of fs.readdirSync('lighthouse-reports').filter(x => x.endsWith('.json'))) {
+            const data = JSON.parse(fs.readFileSync('lighthouse-reports/' + file, 'utf8'))
+            const score = data.categories?.accessibility?.score
+            console.log(file + ': ' + (score == null ? 'unavailable' : Math.round(score * 100) + '/100'))
+          }
+          NODE
+      - name: Upload axe and Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-audit-reports
+          path: |
+            axe-report.json
+            lighthouse-reports/
+          if-no-files-found: warn
