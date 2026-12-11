@@ -28,7 +28,7 @@ try {
       await page.getByRole("button", { name: "Review catering request" }).click()
       await page.waitForSelector('[aria-invalid="true"]')
       formErrorState = {
-        summaryVisible: await page.getByRole("alert").isVisible(),
+        summaryVisible: await page.locator(`[role="alert"][aria-labelledby="error-title"]`).isVisible(),
         invalidFieldCount: await page.locator("[aria-invalid=\"true\"]").count(),
         errorLinks: await page.locator("[role=\"alert\"] a").count(),
       }
@@ -58,6 +58,10 @@ try {
       incomplete: results.incomplete.length,
     }
     report.pages.push(pageResult)
+    await writeFile("axe-report.json", JSON.stringify(report, null, 2))
+    for (const violation of pageResult.violations) {
+      console.log(JSON.stringify({ page: url, violation }))
+    }
     if (!pageResult.languagePresent || pageResult.violations.length > 0) hasViolations = true
     if (path === "menu" && namedCartButtons !== 29) hasViolations = true
     if (path === "contact" && (!formErrorState?.summaryVisible || formErrorState.invalidFieldCount < 6 || formErrorState.errorLinks < 6)) hasViolations = true
