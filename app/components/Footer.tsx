@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <h3 className="mb-4 text-xl font-bold">Fast Fusion Food Truck</h3>
+            <h2 className="mb-4 text-xl font-bold">Fast Fusion Food Truck</h2>
             <p className="text-sm text-foreground">
               South Indian street food in Long Beach, California. Explore dosa, parotta, curries and beloved street-food favorites.
             </p>
@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-lg font-bold">Location &amp; Hours</h4>
+            <h2 className="mb-4 text-lg font-bold">Location &amp; Hours</h2>
             <div className="mb-4 space-y-3">
               <div>
                 <p className="font-semibold">Wednesday 5-9 PM</p>
@@ -31,16 +31,8 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <p className="font-semibold">Friday 5-9 PM</p>
-                <a
-                  href="https://maps.google.com/?q=1800-2000+Ximeno+Ave,+Long+Beach,+CA+90815"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm underline hover:text-accent"
-                >
-                  1800-2000 Ximeno Ave, Long Beach, CA 90815
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                <p className="font-semibold">Friday</p>
+                <p className="text-sm">Location announced weekly.</p>
               </div>
               <div>
                 <p className="font-semibold">Saturday 5-9 PM</p>
@@ -70,14 +62,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-lg font-bold">Get in touch</h4>
+            <h2 className="mb-4 text-lg font-bold">Get in touch</h2>
             <p className="mb-3 text-sm">Have a question or planning an event?</p>
             <Link href="/contact" className="font-semibold underline hover:text-accent">
               Contact and catering form
             </Link>
-            <p className="mt-3 text-xs text-foreground">
-              Social profile links will be added when verified business accounts are available.
-            </p>
           </div>
         </div>
 
