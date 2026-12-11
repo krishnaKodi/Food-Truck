@@ -53,6 +53,8 @@ export default function Home() {
           className={`w-3 h-3 rounded-full transition-colors duration-200 ${
             currentSection === index ? "bg-primary" : "bg-gray-300"
           }`}
+          aria-label={`Scroll to section ${index + 1}`}
+          aria-current={currentSection === index ? "location" : undefined}
           onClick={() => scrollToSection(index)}
         />
       ))}
