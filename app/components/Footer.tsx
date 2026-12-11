@@ -31,7 +31,7 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <p className="font-semibold">Friday</p>
+                <p className="font-semibold">Friday 5-9 PM</p>
                 <p className="text-sm">Location announced weekly.</p>
               </div>
               <div>
