@@ -21,6 +21,11 @@ export const metadata = {
     description: "Explore dosa, parotta, kothu parotta, South Indian curries and street-food favorites at Fast Fusion Food Truck in Long Beach, California. Ask about catering.",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fast Fusion Food Truck | South Indian Street Food in Long Beach",
+    description: "Explore dosa, parotta, kothu parotta, South Indian curries and street-food favorites at Fast Fusion Food Truck in Long Beach, California. Ask about catering.",
+  },
 }
 
 export default function RootLayout({
@@ -40,7 +45,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
-import './globals.css'
