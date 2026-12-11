@@ -7,12 +7,10 @@ import { Button } from "@/components/ui/button"
 import { ChevronRight, Utensils, ShoppingBag, Truck } from "lucide-react"
 import AnimatedFoodTruck from "./components/AnimatedFoodTruck"
 import { motion } from "framer-motion"
-import { useRouter } from "next/navigation"
 
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [currentSection, setCurrentSection] = useState(0)
-  const router = useRouter()
 
   // Scroll to top on mount
   useEffect(() => {
@@ -39,12 +37,6 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
-
-  // Handle navigation with scroll restoration
-  const handleNavigation = (path: string) => {
-    window.scrollTo(0, 0)
-    router.push(path)
-  }
 
   const scrollToSection = (index: number) => {
     const sections = containerRef.current?.querySelectorAll("section")
@@ -100,22 +92,13 @@ export default function Home() {
                 South Indian street food and favorites in Long Beach, California. Explore dosa, parotta, kothu parotta, curries and more
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                <Button
-                  size="lg"
-                  className="w-full sm:w-auto bg-primary text-black hover:bg-accent transition-colors duration-200"
-                  onClick={() => handleNavigation("/menu")}
-                >
+                <Link href="/menu" className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-primary px-6 py-3 font-semibold text-black transition-colors duration-200 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 sm:w-auto">
                   Order Now
-                  <ChevronRight className="ml-2" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full sm:w-auto border-2 border-primary bg-white text-black hover:bg-primary hover:text-black transition-colors duration-200"
-                  onClick={() => handleNavigation("/menu")}
-                >
+                  <ChevronRight aria-hidden="true" className="ml-2" />
+                </Link>
+                <Link href="/menu" className="inline-flex min-h-12 w-full items-center justify-center rounded-md border-2 border-primary bg-white px-6 py-3 font-semibold text-black transition-colors duration-200 hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 sm:w-auto">
                   View Menu
-                </Button>
+                </Link>
               </div>
             </motion.div>
           </div>
