@@ -25,6 +25,7 @@ jobs:
       - name: Run axe WCAG 2.1 AA audit
         env:
           AUDIT_BASE_URL: https://krishnakodi.github.io/Food-Truck
+        continue-on-error: true
         run: node scripts/accessibility-audit.mjs
       - name: Run Lighthouse accessibility audits
         env:
@@ -62,3 +63,25 @@ jobs:
             axe-report.json
             lighthouse-reports/
           if-no-files-found: warn
+      - name: Fail if axe reports violations or missing language
+        if: always()
+        run: |
+          node - <<'NODE'
+          const fs = require('fs')
+          if (!fs.existsSync('axe-report.json')) {
+            console.error('axe report was not generated')
+            process.exit(1)
+          }
+          const report = JSON.parse(fs.readFileSync('axe-report.json', 'utf8'))
+          const failures = report.pages.filter(page =>
+            !page.languagePresent ||
+            page.violations.length > 0 ||
+            (page.namedCartButtons !== null && page.namedCartButtons !== 29) ||
+            (page.formErrorState && (!page.formErrorState.summaryVisible || page.formErrorState.invalidFieldCount < 6 || page.formErrorState.errorLinks < 6))
+          )
+          if (failures.length) {
+            console.error(JSON.stringify(failures, null, 2))
+            process.exit(1)
+          }
+          console.log('No axe violations, missing language, unnamed cart actions, or invalid-form test failures.')
+          NODE
